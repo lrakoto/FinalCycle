@@ -36,6 +36,10 @@ const CONFIRMATION_HTML = (name) => `<!DOCTYPE html>
 export async function onRequestPost({ request, env }) {
   try {
     const data = await request.json();
+    const source = data?.['How did you hear about us?'];
+    if (typeof source !== 'string' || !source.trim() || /^other(?:\s*:\s*)?$/i.test(source.trim())) {
+      return Response.json({ success: false, error: 'Please specify how you heard about us.' }, { status: 400 });
+    }
 
     // Store in D1
     await env.DB.prepare(`
@@ -59,7 +63,7 @@ export async function onRequestPost({ request, env }) {
       data['Documentation Storage']          || '',
       data['Operational Efficiency Rating']  || '',
       data['Biggest Operational Bottleneck'] || '',
-      data['How did you hear about us?'] || null
+      source.trim()
     ).run();
 
     // Notifications are best-effort. The lead is already durable in D1, so a
