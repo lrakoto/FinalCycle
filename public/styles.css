@@ -342,11 +342,6 @@ input[type="checkbox"] {
   cursor: not-allowed;
 }
 
-.privacy-note {
-  font-size: 0.725rem;
-  color: var(--text-muted);
-}
-
 /* ── Spinner ─────────────────────────────────── */
 .spinner {
   width: 15px;
