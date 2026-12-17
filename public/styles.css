@@ -155,7 +155,11 @@ body {
   letter-spacing: 0.05em;
 }
 
-.contact-field input {
+#q10-card .question-label { display: block; }
+#referral-source { cursor: pointer; }
+
+.contact-field input,
+#referral-source {
   width: 100%;
   padding: 11px 13px;
   border: 1.5px solid var(--border);
@@ -167,7 +171,8 @@ body {
   transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
-.contact-field input:focus {
+.contact-field input:focus,
+#referral-source:focus {
   outline: none;
   border-color: var(--green);
   background: #ffffff;

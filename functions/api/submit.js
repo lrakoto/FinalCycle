@@ -43,8 +43,8 @@ export async function onRequestPost({ request, env }) {
         (submitted_at, name, email, phone,
          annual_revenue, team_members, firm_worth,
          client_count, tax_returns, tax_software, documentation,
-         efficiency, bottleneck)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         efficiency, bottleneck, referral_source)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
       new Date().toISOString(),
       data['Name']                           || '',
@@ -58,7 +58,8 @@ export async function onRequestPost({ request, env }) {
       data['Tax Software Used']              || '',
       data['Documentation Storage']          || '',
       data['Operational Efficiency Rating']  || '',
-      data['Biggest Operational Bottleneck'] || ''
+      data['Biggest Operational Bottleneck'] || '',
+      data['How did you hear about us?'] || null
     ).run();
 
     // Notifications are best-effort. The lead is already durable in D1, so a

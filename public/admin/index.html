@@ -907,6 +907,7 @@
           <div class="expand-field"><label>Tax Software</label><p>${esc(s.tax_software)||'—'}</p></div>
           <div class="expand-field"><label>Documentation</label><p>${esc(s.documentation)||'—'}</p></div>
           <div class="expand-field"><label>Efficiency</label><p>${esc(s.efficiency)||'—'}</p></div>
+          <div class="expand-field"><label>Referral source</label><p>${esc(s.referral_source)||'—'}</p></div>
           <div class="expand-field full"><label>Bottleneck</label><p>${esc(s.bottleneck)||'<em style="color:var(--muted)">No response</em>'}</p></div>
         </div></td>
       </tr>` : '';
@@ -1037,11 +1038,11 @@
   exportButton.addEventListener('click', function () {
     const headers = ['ID','Submitted At','Name','Email','Phone','Status',
       'Annual Revenue','Team Members','Firm Worth','Client Count',
-      'Tax Returns','Tax Software','Documentation','Efficiency','Bottleneck'];
+      'Tax Returns','Tax Software','Documentation','Efficiency','Bottleneck','Referral Source'];
     const rows = filtered.map(s =>
       [s.id, s.submitted_at, s.name, s.email, s.phone, s.status,
        s.annual_revenue, s.team_members, s.firm_worth, s.client_count,
-       s.tax_returns, s.tax_software, s.documentation, s.efficiency, s.bottleneck
+       s.tax_returns, s.tax_software, s.documentation, s.efficiency, s.bottleneck, s.referral_source
       ].map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(',')
     );
     const csv  = [headers.join(','), ...rows].join('\n');

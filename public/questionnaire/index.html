@@ -289,6 +289,26 @@
           <textarea id="bottleneck" name="operational_bottleneck" placeholder="Share your thoughts…" rows="5"></textarea>
         </div>
 
+        <div class="question-card" id="q10-card">
+          <label class="question-label" for="referral-source">10. How did you hear about us?</label>
+          <select id="referral-source" name="referral_source">
+            <option value="">Select an option (optional)</option>
+            <option>Friend or colleague</option>
+            <option>Professional referral</option>
+            <option>Google or another search engine</option>
+            <option>LinkedIn</option>
+            <option>Facebook</option>
+            <option>Instagram</option>
+            <option>YouTube</option>
+            <option>Email or newsletter</option>
+            <option>Conference, event or webinar</option>
+            <option>Podcast</option>
+            <option>Online ad</option>
+            <option>Other</option>
+          </select>
+          <input type="text" id="q10-other" class="other-input hidden" aria-label="Other referral source" placeholder="Please specify" maxlength="250" />
+        </div>
+
         <!-- Submit -->
         <div class="submit-area">
           <button type="submit" id="submit-btn">Submit</button>
@@ -317,6 +337,14 @@
     'use strict';
 
     // ── "Other" input toggling ─────────────────────────────────────────────
+
+    var referral = document.getElementById('referral-source');
+    var referralOther = document.getElementById('q10-other');
+    function showReferralField() {
+      referralOther.classList.toggle('hidden', referral.value !== 'Other');
+    }
+    referral.addEventListener('change', showReferralField);
+    window.addEventListener('pageshow', showReferralField);
 
     // Radio groups: when any radio in the group changes, show/hide the "other" input
     document.querySelectorAll('input[type="radio"][data-reveals]').forEach(function (otherRadio) {
@@ -463,6 +491,11 @@
       p['Operational Efficiency Rating'] = radioAnswer('efficiency', 'q8-other');
       var bottleneck = (document.getElementById('bottleneck').value || '').trim();
       if (bottleneck) p['Biggest Operational Bottleneck'] = bottleneck;
+      var source = referral.value;
+      if (source === 'Other' && referralOther.value.trim()) {
+        source += ': ' + referralOther.value.trim();
+      }
+      if (source) p['How did you hear about us?'] = source;
       return p;
     }
 
